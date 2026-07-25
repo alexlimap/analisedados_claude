@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validações da Base — Honorários Médicos</title>
+<style>
+  :root{--bg:#0f1117;--bg2:#0b0d13;--card:#1e2130;--card2:#171a27;--accent:#4f8ef7;--accent2:#7c3aed;
+    --text:#e2e8f0;--muted:#64748b;--border:#2d3452;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  code{background:var(--card2);padding:1px 6px;border-radius:5px;font-size:.9em;color:#93c5fd}
+  .hero{position:relative;overflow:hidden;background:var(--bg2);padding:34px 0;border-bottom:1px solid var(--border)}
+  .hero::before{content:'';position:absolute;top:-60px;left:-60px;width:320px;height:320px;
+    background:radial-gradient(circle,rgba(79,142,247,.15) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+    padding:4px 12px;border-radius:20px;font-size:12px;color:var(--bad);position:relative;z-index:1}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bad);box-shadow:0 0 6px var(--bad);animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-size:28px;font-weight:800;margin:12px 0 6px;position:relative;z-index:1;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{color:var(--muted);font-size:14px;position:relative;z-index:1}
+  h2{font-size:19px;margin:32px 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .n{font-size:12px;color:var(--accent);border:1px solid var(--border);border-radius:7px;padding:2px 9px;font-weight:700}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:14px;max-width:840px}
+  .rule{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;
+    padding:12px 16px;font-size:14px;margin-bottom:14px}
+  .rule b{color:var(--text)}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .kpi.bad::before{background:linear-gradient(90deg,var(--bad),#b91c1c)}
+  .kpi.ok::before{background:linear-gradient(90deg,var(--ok),#059669)}
+  .kpi.warn::before{background:linear-gradient(90deg,var(--warn),#d97706)}
+  .kpi:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(79,142,247,.18)}
+  .kpi .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+  .kpi .val{font-size:24px;font-weight:800;margin-top:3px}
+  .kpi.bad .val{color:#f87171}.kpi.ok .val{color:#34d399}.kpi.warn .val{color:#fbbf24}
+  .kpi .val.grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;overflow:hidden}
+  .card h3{font-size:14px;margin-bottom:2px}.card .cs{font-size:11px;color:var(--muted);margin-bottom:12px}
+  canvas{max-width:100%}
+  .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:18px 20px;margin:18px 0}
+  .warnbox h3{color:var(--warn);font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .warnbox p{font-size:13.5px;color:var(--text);margin-bottom:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 11px;font-size:12px;color:var(--muted)}
+  .chip b{color:#fbbf24}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th{text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase}
+  td{padding:7px 10px;border-bottom:1px solid var(--border)}
+  td.r,th.r{text-align:right}
+  .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+  .pill.na{background:rgba(239,68,68,.15);color:#f87171}
+  .pill.nc{background:rgba(245,158,11,.15);color:#fbbf24}
+  .cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  .cmp th{background:var(--card2)}.cmp td{padding:10px}
+  .cmp .rec{color:#34d399;font-weight:700}
+  ul.ins{list-style:none;margin:8px 0}
+  ul.ins li{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-size:14px}
+  ul.ins li.bad{border-left-color:var(--bad)}ul.ins li.warn{border-left-color:var(--warn)}ul.ins li.ok{border-left-color:var(--ok)}
+  ul.ins li .tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-right:6px}
+  li.bad .tag{color:var(--bad)}li.warn .tag{color:var(--warn)}li.ok .tag{color:var(--ok)}
+  .foot{color:var(--muted);font-size:12px;text-align:center;padding:28px 0;border-top:1px solid var(--border);margin-top:40px}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <span class="badge">● VALIDAÇÃO DE INTEGRIDADE</span>
+  <h1>Validações da Base — Honorários Médicos</h1>
+  <div class="sub"><code>data.xlsx</code> · 15.793 linhas · chave de prontuário = <code>Descricao</code> (conforme solicitado) · 25/07/2026</div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ALERTA CHAVE -->
+<div class="warnbox">
+  <h3>⚠️ Atenção: a coluna <code>Descricao</code> não é uma chave confiável de prontuário</h3>
+  <p>Conforme solicitado, usei <code>Descricao</code> como número do prontuário. Porém a análise mostra que
+     esse campo <b>mistura conteúdos diferentes</b> — só 39,6% dos valores são numéricos (guias) e
+     <b>25,7% são horários</b> (ex.: hora de início da cirurgia). Isso <b>infla artificialmente as falhas</b>:
+     35% dos "prontuários" ficam com uma única linha e nunca poderiam ter cirurgião + auxiliar juntos.</p>
+  <div class="chips">
+    <span class="chip">numérico (guia): <b>39,6%</b></span>
+    <span class="chip">horário HH:MM: <b>25,7%</b></span>
+    <span class="chip">valores mais comuns: <b>10:00, 14:00, 15:00, 12:46…</b></span>
+    <span class="chip">nulos: <b>23,4%</b></span>
+  </div>
+  <p style="margin-top:10px">Por isso incluí, ao final, a <b>mesma validação com a chave <code>Paciente + Data</code></b> (recomendada) para comparação.</p>
+</div>
+
+<h2><span class="n">01</span>Validação 1 — Cirurgião + Auxiliar na mesma data</h2>
+<div class="rule"><b>Regra:</b> todo prontuário deve ter, na mesma data, <b>ao menos 1 linha de Cirurgião</b> e <b>ao menos 1 linha de Auxiliar</b>.<br>
+  <span style="color:var(--muted)">Escopo: 12.093 linhas com <code>Descricao</code> preenchido · 4.801 grupos (prontuário + data). Linhas sem <code>Descricao</code> (3.700 / 23,4%) ficam fora por não terem prontuário.</span></div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="lbl">Grupos avaliados</div><div class="val grad">4.801</div></div>
+  <div class="kpi ok"><div class="lbl">✅ Conformes</div><div class="val">565</div></div>
+  <div class="kpi bad"><div class="lbl">❌ Em falha</div><div class="val">4.236</div></div>
+  <div class="kpi warn"><div class="lbl">⚠️ % conformidade</div><div class="val">11,8%</div></div>
+</div>
+<div class="grid2">
+  <div class="card"><h3>Distribuição das falhas</h3><div class="cs">Motivo da não conformidade</div><canvas id="c-v1" height="220"></canvas></div>
+  <div class="card"><h3>Exemplos de prontuários em falha</h3><div class="cs">Apenas guias numéricas (chave limpa)</div>
+    <table><thead><tr><th>Prontuário</th><th>Data</th><th class="r">Linhas</th><th>Motivo</th></tr></thead><tbody id="t-v1"></tbody></table></div>
+</div>
+
+<h2><span class="n">02</span>Validação 2 — Procedimento duplicado no mesmo prontuário/data</h2>
+<div class="rule"><b>Regra:</b> dentro do mesmo <b>prontuário</b> e mesma <b>Data</b>, cada <b>Procedimento deve ser diferente</b> (<code>prontuário =, Data =, Procedimento ≠</code>). Violação = mesmo procedimento repetido.</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="lbl">Combinações únicas</div><div class="val grad">10.297</div></div>
+  <div class="kpi bad"><div class="lbl">❌ Duplicadas</div><div class="val">1.216</div></div>
+  <div class="kpi bad"><div class="lbl">Linhas envolvidas</div><div class="val">2.492</div></div>
+  <div class="kpi warn"><div class="lbl">Prontuários afetados</div><div class="val">557</div></div>
+</div>
+<div class="card"><h3>Exemplos de duplicidade</h3><div class="cs">Mesmo prontuário + data + procedimento aparecendo mais de uma vez</div>
+  <table><thead><tr><th>Prontuário</th><th>Data</th><th>Procedimento</th><th class="r">Repetições</th></tr></thead><tbody id="t-v2"></tbody></table></div>
+
+<h2><span class="n">03</span>Comparação de chaves — <code>Descricao</code> vs <code>Paciente + Data</code></h2>
+<div class="lead">A mesma regra, dois recortes. Com <code>Paciente + Data</code> a conformidade sobe, mas ainda fica baixa — parte é qualidade real do dado (grupos de 1 linha, papéis faltando), parte é a natureza do faturamento (cada médico lança seu honorário separadamente).</div>
+<table class="cmp">
+  <thead><tr><th>Métrica</th><th>Descricao + Data</th><th>Paciente + Data <span class="rec">(recomendado)</span></th></tr></thead>
+  <tbody>
+    <tr><td>Grupos avaliados</td><td>4.801</td><td>5.069</td></tr>
+    <tr><td>Val.1 conformes</td><td>565 (11,8%)</td><td class="rec">1.245 (24,6%)</td></tr>
+    <tr><td>Val.1 em falha</td><td>4.236 (88,2%)</td><td>3.824 (75,4%)</td></tr>
+    <tr><td>Grupos com 1 só linha</td><td>1.694 (35,3%)</td><td>1.566 (30,9%)</td></tr>
+    <tr><td>Val.2 procedimentos duplicados</td><td>1.216 combos / 2.492 linhas</td><td>2.749 combos / 5.800 linhas</td></tr>
+  </tbody>
+</table>
+<div class="card" style="margin-top:16px"><h3>Val.1 — % de conformidade por chave</h3><div class="cs">Quanto mais alto, melhor</div><canvas id="c-cmp" height="200"></canvas></div>
+
+<h2><span class="n">04</span>Conclusões e recomendações</h2>
+<ul class="ins" id="conc"></ul>
+
+<div class="foot">Validações executadas em pandas · agregados embutidos · Dark Premium · valores por prontuário conforme coluna <code>Descricao</code></div>
+</div>
+
+<script>
+const PAL=['#4f8ef7','#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444'];
+const EX={"v1":[["10148","2026-03-24",5,"sem auxiliar"],["1027","2026-02-25",2,"sem cirurgião"],["10352","2026-03-20",2,"sem auxiliar"],["1060","2026-01-31",2,"sem cirurgião"],["10722","2026-04-23",7,"sem auxiliar"],["1141","2026-01-31",2,"sem auxiliar"],["11939","2026-03-30",3,"sem cirurgião"],["1200","2026-04-16",6,"sem auxiliar"],["12090","2026-06-16",2,"sem auxiliar"],["12480","2026-05-13",4,"sem auxiliar"]],
+"v2":[["26394","2026-04-27","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["22911","2026-06-17","RECONSTRUCAO DA MAMA COM PROTESE E/OU EXPANSOR",4],["22911","2026-06-17","RECONSTRUCAO MAMARIA COM RETALHO MUSCULAR OU MIOCUT.",4],["22768","2026-05-25","RECONSTRUCAO MAMARIA COM RETALHO MUSCULAR OU MIOCUT.",4],["8472","2026-06-27","EXTENSOS FERIMENTOS, CICATRIZES OU TUMORES - EXERESE",4],["2318","2026-06-22","RECONSTRUCAO COM RETALHOS EM VY DE PEDICULO SUBART.",4],["31605","2026-05-21","EXTENSOS FERIMENTOS, CICATRIZES OU TUMORES - EXCISAO",4],["22911","2026-06-17","MASTECTOMIA SIMPLES",4],["7209","2026-07-01","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["1720","2026-06-18","RECONSTRUCAO COM RETALHOS EM VY DE PEDICULO SUBART.",4]]};
+
+document.getElementById('t-v1').innerHTML=EX.v1.map(([p,d,n,m])=>
+  `<tr><td><code>${p}</code></td><td>${d}</td><td class="r">${n}</td><td><span class="pill ${m.includes('cirur')?'nc':'na'}">${m}</span></td></tr>`).join('');
+document.getElementById('t-v2').innerHTML=EX.v2.map(([p,d,pr,q])=>
+  `<tr><td><code>${p}</code></td><td>${d}</td><td>${pr}</td><td class="r"><span class="pill na">${q}×</span></td></tr>`).join('');
+
+const conc=[
+['bad','CHAVE FRÁGIL','A coluna <code>Descricao</code> mistura guia e horário — <b>não deve ser a chave de prontuário</b>. Antes de qualquer indicador oficial, é preciso extrair o número de guia real (ou adotar <code>Paciente + Data</code>).'],
+['bad','VAL.1 CRÍTICA','Mesmo pela chave recomendada, <b>75% dos grupos não têm cirurgião + auxiliar</b> na mesma data. Como 31% têm 1 só linha, boa parte é <b>lançamento incompleto de equipe</b> — priorizar auditoria desses casos.'],
+['warn','VAL.2 REAL','As <b>1.216 duplicidades</b> de procedimento (concentradas em reconstrução mamária/oncologia plástica) são consistentes e provavelmente <b>erro de digitação dupla</b> — alto risco de glosa. Deduplicar por (prontuário, data, procedimento, médico, atuação).'],
+['ok','PRÓXIMO PASSO','Recomendo: (1) padronizar <code>Atuacao</code> (1°/1º/1 Auxiliar), (2) definir a chave real de prontuário, (3) rodar as duas validações como <b>gate automático</b> a cada extração e exportar o log de erros em Excel.'],
+];
+document.getElementById('conc').innerHTML=conc.map(([c,t,x])=>`<li class="${c}"><span class="tag">${t}</span>${x}</li>`).join('');
+
+/* charts */
+function donut(id,L,V){const c=document.getElementById(id);const sz=200;c.width=c.parentElement.clientWidth-36;c.height=sz;
+  const ctx=c.getContext('2d');const cx=100,cy=sz/2,R=80,r=46,tot=V.reduce((a,b)=>a+b,0);let a=-Math.PI/2;
+  V.forEach((v,i)=>{const s=v/tot*6.2832;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a,a+s);ctx.closePath();
+    ctx.fillStyle=[PAL[5],PAL[4],PAL[3]][i];ctx.fill();a+=s});ctx.beginPath();ctx.arc(cx,cy,r,0,6.29);ctx.fillStyle='#1e2130';ctx.fill();
+  ctx.font='12px Inter';ctx.textAlign='left';L.forEach((l,i)=>{const y=cy-24+i*24;
+    ctx.fillStyle=[PAL[5],PAL[4],PAL[3]][i];ctx.beginPath();ctx.roundRect(215,y-9,11,11,2);ctx.fill();
+    ctx.fillStyle='#94a3b8';ctx.fillText(`${l}: ${V[i].toLocaleString('pt-BR')}`,232,y)})}
+function cmpbar(id){const c=document.getElementById(id);c.width=c.parentElement.clientWidth-36;c.height=200;
+  const ctx=c.getContext('2d');const W=c.width,H=c.height,p={t:16,r:16,b:36,l:44},iW=W-p.l-p.r,iH=H-p.t-p.b;
+  const data=[['Descricao + Data',11.8,PAL[5]],['Paciente + Data',24.6,PAL[3]]];const mx=100;
+  [0,25,50,75,100].forEach(f=>{const y=p.t+iH*(1-f/100);ctx.strokeStyle='#2d3452';ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(p.l+iW,y);ctx.stroke();
+    ctx.fillStyle='#64748b';ctx.font='10px Inter';ctx.textAlign='right';ctx.fillText(f+'%',p.l-6,y+3)});
+  const gap=iW/data.length;data.forEach(([l,v,col],i)=>{const bw=90,x=p.l+i*gap+gap/2-bw/2,bh=iH*(v/mx);
+    const g=ctx.createLinearGradient(0,p.t+iH-bh,0,p.t+iH);g.addColorStop(0,col+'dd');g.addColorStop(1,col+'44');ctx.fillStyle=g;
+    ctx.beginPath();ctx.roundRect(x,p.t+iH-bh,bw,Math.max(bh,2),5);ctx.fill();
+    ctx.fillStyle='#e2e8f0';ctx.font='700 14px Inter';ctx.textAlign='center';ctx.fillText(v+'%',x+bw/2,p.t+iH-bh-8);
+    ctx.fillStyle='#94a3b8';ctx.font='11px Inter';ctx.fillText(l,x+bw/2,H-p.b+16)})}
+function draw(){donut('c-v1',['sem auxiliar','sem cirurgião'],[2575,1729]);donut('c-v1',['sem auxiliar','sem cirurgião'],[2575,1729]);cmpbar('c-cmp')}
+draw();window.addEventListener('resize',draw);
+</script>
+</body>
+</html>
