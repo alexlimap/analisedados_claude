@@ -15,18 +15,17 @@
   .hero::before{content:'';position:absolute;top:-60px;left:-60px;width:320px;height:320px;
     background:radial-gradient(circle,rgba(79,142,247,.15) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.2);opacity:1}}
-  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
-    padding:4px 12px;border-radius:20px;font-size:12px;color:var(--bad);position:relative;z-index:1}
-  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bad);box-shadow:0 0 6px var(--bad);animation:blink 2s infinite}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.3);
+    padding:4px 12px;border-radius:20px;font-size:12px;color:var(--accent);position:relative;z-index:1}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:blink 2s infinite}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
   h1{font-size:28px;font-weight:800;margin:12px 0 6px;position:relative;z-index:1;
     background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .sub{color:var(--muted);font-size:14px;position:relative;z-index:1}
   h2{font-size:19px;margin:32px 0 4px;display:flex;align-items:center;gap:9px}
   h2 .n{font-size:12px;color:var(--accent);border:1px solid var(--border);border-radius:7px;padding:2px 9px;font-weight:700}
-  .lead{color:var(--muted);font-size:14px;margin-bottom:14px;max-width:840px}
-  .rule{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;
-    padding:12px 16px;font-size:14px;margin-bottom:14px}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:14px;max-width:850px}
+  .rule{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px}
   .rule b{color:var(--text)}
   .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
   .kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
@@ -43,12 +42,12 @@
   .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;overflow:hidden}
   .card h3{font-size:14px;margin-bottom:2px}.card .cs{font-size:11px;color:var(--muted);margin-bottom:12px}
   canvas{max-width:100%}
-  .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:18px 20px;margin:18px 0}
-  .warnbox h3{color:var(--warn);font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-  .warnbox p{font-size:13.5px;color:var(--text);margin-bottom:8px}
+  .infobox{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:18px 20px;margin:18px 0}
+  .infobox h3{color:var(--ok);font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .infobox p{font-size:13.5px;color:var(--text);margin-bottom:8px}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .chip{background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 11px;font-size:12px;color:var(--muted)}
-  .chip b{color:#fbbf24}
+  .chip b{color:#e2e8f0}
   table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
   th{text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase}
   td{padding:7px 10px;border-bottom:1px solid var(--border)}
@@ -56,9 +55,6 @@
   .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
   .pill.na{background:rgba(239,68,68,.15);color:#f87171}
   .pill.nc{background:rgba(245,158,11,.15);color:#fbbf24}
-  .cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-  .cmp th{background:var(--card2)}.cmp td{padding:10px}
-  .cmp .rec{color:#34d399;font-weight:700}
   ul.ins{list-style:none;margin:8px 0}
   ul.ins li{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-size:14px}
   ul.ins li.bad{border-left-color:var(--bad)}ul.ins li.warn{border-left-color:var(--warn)}ul.ins li.ok{border-left-color:var(--ok)}
@@ -72,110 +68,107 @@
 <div class="hero"><div class="wrap">
   <span class="badge">● VALIDAÇÃO DE INTEGRIDADE</span>
   <h1>Validações da Base — Honorários Médicos</h1>
-  <div class="sub"><code>data.xlsx</code> · 15.793 linhas · chave de prontuário = <code>Descricao</code> (conforme solicitado) · 25/07/2026</div>
+  <div class="sub"><code>data.xlsx</code> · 15.793 linhas · prontuário = nº extraído da coluna <code>Descricao</code> · 25/07/2026</div>
 </div></div>
 
 <div class="wrap">
 
-<!-- ALERTA CHAVE -->
-<div class="warnbox">
-  <h3>⚠️ Atenção: a coluna <code>Descricao</code> não é uma chave confiável de prontuário</h3>
-  <p>Conforme solicitado, usei <code>Descricao</code> como número do prontuário. Porém a análise mostra que
-     esse campo <b>mistura conteúdos diferentes</b> — só 39,6% dos valores são numéricos (guias) e
-     <b>25,7% são horários</b> (ex.: hora de início da cirurgia). Isso <b>infla artificialmente as falhas</b>:
-     35% dos "prontuários" ficam com uma única linha e nunca poderiam ter cirurgião + auxiliar juntos.</p>
+<!-- MÉTODO DA CHAVE -->
+<div class="infobox">
+  <h3>🔑 Como o número do prontuário foi obtido</h3>
+  <p>O número do prontuário vem no <b>início da coluna <code>Descricao</code></b> (ex.: <code>"17361 11:50"</code>, <code>"8560979 - HR 07:30"</code>).
+     Extraí o número inicial de 3 a 9 dígitos, ignorando células que são só horário (<code>10:00</code>) ou nome. Chave de agrupamento: <b>nº do prontuário + data</b>.</p>
   <div class="chips">
-    <span class="chip">numérico (guia): <b>39,6%</b></span>
-    <span class="chip">horário HH:MM: <b>25,7%</b></span>
-    <span class="chip">valores mais comuns: <b>10:00, 14:00, 15:00, 12:46…</b></span>
-    <span class="chip">nulos: <b>23,4%</b></span>
+    <span class="chip">✅ com nº de prontuário: <b>8.903 linhas (56,4%)</b></span>
+    <span class="chip">prontuários distintos: <b>2.829</b></span>
+    <span class="chip">sem nº — horário: <b>3.108</b></span>
+    <span class="chip">sem nº — nulo: <b>3.700</b></span>
   </div>
-  <p style="margin-top:10px">Por isso incluí, ao final, a <b>mesma validação com a chave <code>Paciente + Data</code></b> (recomendada) para comparação.</p>
+  <p style="margin-top:10px"><b>Nota de confiabilidade:</b> números de <b>7–9 dígitos são únicos e confiáveis</b> (só 2 colidem entre pacientes); os de <b>3–4 dígitos são reaproveitados</b> — por isso agrupei com a data. <b>43,6% das linhas ficam de fora</b> por não terem número — precisam ser preenchidas na origem.</p>
 </div>
 
 <h2><span class="n">01</span>Validação 1 — Cirurgião + Auxiliar na mesma data</h2>
-<div class="rule"><b>Regra:</b> todo prontuário deve ter, na mesma data, <b>ao menos 1 linha de Cirurgião</b> e <b>ao menos 1 linha de Auxiliar</b>.<br>
-  <span style="color:var(--muted)">Escopo: 12.093 linhas com <code>Descricao</code> preenchido · 4.801 grupos (prontuário + data). Linhas sem <code>Descricao</code> (3.700 / 23,4%) ficam fora por não terem prontuário.</span></div>
+<div class="rule"><b>Regra:</b> todo prontuário deve ter, na mesma data, <b>≥1 linha de Cirurgião</b> e <b>≥1 linha de Auxiliar</b>. Um prontuário pode ter vários procedimentos diferentes — isso é permitido.<br>
+  <span style="color:var(--muted)">Escopo: 8.903 linhas com nº de prontuário · 2.946 grupos (prontuário + data).</span></div>
 <div class="kpi-grid">
-  <div class="kpi"><div class="lbl">Grupos avaliados</div><div class="val grad">4.801</div></div>
-  <div class="kpi ok"><div class="lbl">✅ Conformes</div><div class="val">565</div></div>
-  <div class="kpi bad"><div class="lbl">❌ Em falha</div><div class="val">4.236</div></div>
-  <div class="kpi warn"><div class="lbl">⚠️ % conformidade</div><div class="val">11,8%</div></div>
+  <div class="kpi"><div class="lbl">Grupos avaliados</div><div class="val grad">2.946</div></div>
+  <div class="kpi ok"><div class="lbl">✅ Conformes</div><div class="val">1.011</div></div>
+  <div class="kpi bad"><div class="lbl">❌ Em falha</div><div class="val">1.935</div></div>
+  <div class="kpi warn"><div class="lbl">⚠️ % conformidade</div><div class="val">34,3%</div></div>
 </div>
 <div class="grid2">
-  <div class="card"><h3>Distribuição das falhas</h3><div class="cs">Motivo da não conformidade</div><canvas id="c-v1" height="220"></canvas></div>
-  <div class="card"><h3>Exemplos de prontuários em falha</h3><div class="cs">Apenas guias numéricas (chave limpa)</div>
+  <div class="card"><h3>Composição das falhas</h3><div class="cs">Motivo da não conformidade (grupos)</div><canvas id="c-v1" height="220"></canvas></div>
+  <div class="card"><h3>Exemplos em falha</h3><div class="cs">Prontuários de 7–9 dígitos (chave confiável)</div>
     <table><thead><tr><th>Prontuário</th><th>Data</th><th class="r">Linhas</th><th>Motivo</th></tr></thead><tbody id="t-v1"></tbody></table></div>
 </div>
+<div class="card" style="margin-top:16px"><h3>⚠️ Ressalva</h3><div class="cs">Por que a conformidade é baixa</div>
+  <p style="font-size:13.5px;color:var(--text)">Dos 1.935 grupos em falha, <b>737 têm uma única linha</b> — impossível conter os dois papéis. Isso reflete a natureza do dado: cada médico lança seu honorário separadamente, então prontuários com equipe incompleta na base são <b>lançamento faltante</b>, não necessariamente cirurgia sem auxiliar. Estes 737 são a fila prioritária de auditoria.</p></div>
 
-<h2><span class="n">02</span>Validação 2 — Procedimento duplicado no mesmo prontuário/data</h2>
-<div class="rule"><b>Regra:</b> dentro do mesmo <b>prontuário</b> e mesma <b>Data</b>, cada <b>Procedimento deve ser diferente</b> (<code>prontuário =, Data =, Procedimento ≠</code>). Violação = mesmo procedimento repetido.</div>
+<h2><span class="n">02</span>Validação 2 — Mesmo procedimento repetido no prontuário/data</h2>
+<div class="rule"><b>Regra:</b> um prontuário pode ter procedimentos <b>diferentes</b> na mesma data (permitido). A violação é o <b>mesmo procedimento repetido</b> (<code>prontuário =, Data =, Procedimento =</code>).</div>
 <div class="kpi-grid">
-  <div class="kpi"><div class="lbl">Combinações únicas</div><div class="val grad">10.297</div></div>
-  <div class="kpi bad"><div class="lbl">❌ Duplicadas</div><div class="val">1.216</div></div>
-  <div class="kpi bad"><div class="lbl">Linhas envolvidas</div><div class="val">2.492</div></div>
-  <div class="kpi warn"><div class="lbl">Prontuários afetados</div><div class="val">557</div></div>
+  <div class="kpi"><div class="lbl">Combinações únicas</div><div class="val grad">—</div></div>
+  <div class="kpi bad"><div class="lbl">❌ Duplicidades</div><div class="val">1.917</div></div>
+  <div class="kpi bad"><div class="lbl">Linhas envolvidas</div><div class="val">4.023</div></div>
+  <div class="kpi warn"><div class="lbl">Prontuários afetados</div><div class="val">859</div></div>
 </div>
 <div class="card"><h3>Exemplos de duplicidade</h3><div class="cs">Mesmo prontuário + data + procedimento aparecendo mais de uma vez</div>
   <table><thead><tr><th>Prontuário</th><th>Data</th><th>Procedimento</th><th class="r">Repetições</th></tr></thead><tbody id="t-v2"></tbody></table></div>
 
-<h2><span class="n">03</span>Comparação de chaves — <code>Descricao</code> vs <code>Paciente + Data</code></h2>
-<div class="lead">A mesma regra, dois recortes. Com <code>Paciente + Data</code> a conformidade sobe, mas ainda fica baixa — parte é qualidade real do dado (grupos de 1 linha, papéis faltando), parte é a natureza do faturamento (cada médico lança seu honorário separadamente).</div>
-<table class="cmp">
-  <thead><tr><th>Métrica</th><th>Descricao + Data</th><th>Paciente + Data <span class="rec">(recomendado)</span></th></tr></thead>
-  <tbody>
-    <tr><td>Grupos avaliados</td><td>4.801</td><td>5.069</td></tr>
-    <tr><td>Val.1 conformes</td><td>565 (11,8%)</td><td class="rec">1.245 (24,6%)</td></tr>
-    <tr><td>Val.1 em falha</td><td>4.236 (88,2%)</td><td>3.824 (75,4%)</td></tr>
-    <tr><td>Grupos com 1 só linha</td><td>1.694 (35,3%)</td><td>1.566 (30,9%)</td></tr>
-    <tr><td>Val.2 procedimentos duplicados</td><td>1.216 combos / 2.492 linhas</td><td>2.749 combos / 5.800 linhas</td></tr>
-  </tbody>
-</table>
-<div class="card" style="margin-top:16px"><h3>Val.1 — % de conformidade por chave</h3><div class="cs">Quanto mais alto, melhor</div><canvas id="c-cmp" height="200"></canvas></div>
+<h2><span class="n">03</span>Cobertura do número de prontuário</h2>
+<div class="lead">O maior gargalo é que <b>quase metade das linhas não traz o número</b> — o que aparece na <code>Descricao</code> é hora ou está vazio. Sem o número, essas linhas não podem ser validadas nem vinculadas a um prontuário.</div>
+<div class="grid2">
+  <div class="card"><h3>Linhas com vs sem número</h3><div class="cs">15.793 linhas no total</div><canvas id="c-cov" height="210"></canvas></div>
+  <div class="card"><h3>O que há nas linhas sem número</h3><div class="cs">Conteúdo da Descricao quando não é prontuário</div><div id="semnum"></div></div>
+</div>
 
 <h2><span class="n">04</span>Conclusões e recomendações</h2>
 <ul class="ins" id="conc"></ul>
 
-<div class="foot">Validações executadas em pandas · agregados embutidos · Dark Premium · valores por prontuário conforme coluna <code>Descricao</code></div>
+<div class="foot">Validações executadas em pandas · nº de prontuário extraído da <code>Descricao</code> · agregados embutidos · Dark Premium</div>
 </div>
 
 <script>
 const PAL=['#4f8ef7','#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444'];
-const EX={"v1":[["10148","2026-03-24",5,"sem auxiliar"],["1027","2026-02-25",2,"sem cirurgião"],["10352","2026-03-20",2,"sem auxiliar"],["1060","2026-01-31",2,"sem cirurgião"],["10722","2026-04-23",7,"sem auxiliar"],["1141","2026-01-31",2,"sem auxiliar"],["11939","2026-03-30",3,"sem cirurgião"],["1200","2026-04-16",6,"sem auxiliar"],["12090","2026-06-16",2,"sem auxiliar"],["12480","2026-05-13",4,"sem auxiliar"]],
-"v2":[["26394","2026-04-27","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["22911","2026-06-17","RECONSTRUCAO DA MAMA COM PROTESE E/OU EXPANSOR",4],["22911","2026-06-17","RECONSTRUCAO MAMARIA COM RETALHO MUSCULAR OU MIOCUT.",4],["22768","2026-05-25","RECONSTRUCAO MAMARIA COM RETALHO MUSCULAR OU MIOCUT.",4],["8472","2026-06-27","EXTENSOS FERIMENTOS, CICATRIZES OU TUMORES - EXERESE",4],["2318","2026-06-22","RECONSTRUCAO COM RETALHOS EM VY DE PEDICULO SUBART.",4],["31605","2026-05-21","EXTENSOS FERIMENTOS, CICATRIZES OU TUMORES - EXCISAO",4],["22911","2026-06-17","MASTECTOMIA SIMPLES",4],["7209","2026-07-01","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["1720","2026-06-18","RECONSTRUCAO COM RETALHOS EM VY DE PEDICULO SUBART.",4]]};
+const V1EX=[["1301510","2026-01-20",3,"sem auxiliar"],["166927241","2025-12-31",2,"sem cirurgião"],["166931263","2025-12-31",2,"sem cirurgião"],["1301766","2026-01-21",2,"sem auxiliar"],["1302099","2026-01-22",4,"sem auxiliar"],["166948758","2025-12-30",2,"sem cirurgião"],["1303521","2026-01-27",3,"sem auxiliar"],["1304882","2026-02-02",2,"sem auxiliar"],["166952011","2025-12-30",2,"sem cirurgião"],["1305773","2026-02-04",5,"sem auxiliar"]];
+const V2EX=[["3222","2026-07-11","URETEROLISE UNILATERAL",6],["6950","2026-06-21","HERNIORRAFIA UMBILICAL",5],["32102","2026-06-15","RECONSTRUCAO MAMARIA COM RETALHO MUSCULAR",4],["26394","2026-04-27","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["22911","2026-06-17","MASTECTOMIA SIMPLES",4],["8472","2026-06-27","EXTENSOS FERIMENTOS/TUMORES - EXERESE",4],["2318","2026-06-22","RECONSTRUCAO COM RETALHOS EM VY",4],["31605","2026-05-21","EXTENSOS FERIMENTOS/TUMORES - EXCISAO",4],["7209","2026-07-01","QUADRANTECTOMIA - RESSECCAO SEGMENTAR",4],["1720","2026-06-18","RECONSTRUCAO COM RETALHOS EM VY",4]];
 
-document.getElementById('t-v1').innerHTML=EX.v1.map(([p,d,n,m])=>
+document.getElementById('t-v1').innerHTML=V1EX.map(([p,d,n,m])=>
   `<tr><td><code>${p}</code></td><td>${d}</td><td class="r">${n}</td><td><span class="pill ${m.includes('cirur')?'nc':'na'}">${m}</span></td></tr>`).join('');
-document.getElementById('t-v2').innerHTML=EX.v2.map(([p,d,pr,q])=>
+document.getElementById('t-v2').innerHTML=V2EX.map(([p,d,pr,q])=>
   `<tr><td><code>${p}</code></td><td>${d}</td><td>${pr}</td><td class="r"><span class="pill na">${q}×</span></td></tr>`).join('');
 
+/* sem número breakdown */
+const sn=[['🕐 Horário (ex: 10:00)',3108,PAL[4]],['⬜ Nulo / vazio',3700,PAL[5]],['🔤 Nome / texto',29,PAL[1]]];
+const snTot=15793;
+document.getElementById('semnum').innerHTML=sn.map(([l,v,c])=>{
+  const p=(v/snTot*100).toFixed(1);
+  return `<div style="margin:11px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+    <span>${l}</span><span style="color:${c};font-weight:700">${v.toLocaleString('pt-BR')} · ${p}%</span></div>
+    <div style="height:8px;border-radius:4px;background:var(--card2)"><div style="height:8px;border-radius:4px;width:${p}%;background:${c}"></div></div></div>`;
+}).join('')+`<p style="font-size:12px;color:var(--muted);margin-top:12px">Total sem número: <b style="color:#f87171">6.890 (43,6%)</b> — precisam do prontuário preenchido na origem.</p>`;
+
 const conc=[
-['bad','CHAVE FRÁGIL','A coluna <code>Descricao</code> mistura guia e horário — <b>não deve ser a chave de prontuário</b>. Antes de qualquer indicador oficial, é preciso extrair o número de guia real (ou adotar <code>Paciente + Data</code>).'],
-['bad','VAL.1 CRÍTICA','Mesmo pela chave recomendada, <b>75% dos grupos não têm cirurgião + auxiliar</b> na mesma data. Como 31% têm 1 só linha, boa parte é <b>lançamento incompleto de equipe</b> — priorizar auditoria desses casos.'],
-['warn','VAL.2 REAL','As <b>1.216 duplicidades</b> de procedimento (concentradas em reconstrução mamária/oncologia plástica) são consistentes e provavelmente <b>erro de digitação dupla</b> — alto risco de glosa. Deduplicar por (prontuário, data, procedimento, médico, atuação).'],
-['ok','PRÓXIMO PASSO','Recomendo: (1) padronizar <code>Atuacao</code> (1°/1º/1 Auxiliar), (2) definir a chave real de prontuário, (3) rodar as duas validações como <b>gate automático</b> a cada extração e exportar o log de erros em Excel.'],
+['ok','CHAVE RESOLVIDA','O número do prontuário foi recuperado do início da <code>Descricao</code>: <b>56,4% das linhas</b> agora têm prontuário confiável (números de 7–9 dígitos são únicos). As validações passam a fazer sentido.'],
+['bad','COBERTURA É O GARGALO','<b>43,6% das linhas não têm número</b> (só hora ou vazio na Descricao). Essas não entram em nenhuma validação. Corrigir isso na origem é a ação de maior impacto — hoje quase metade do faturamento fica sem prontuário.'],
+['warn','VAL.1 — 34% conformes','1.935 grupos sem equipe completa, dos quais <b>737 têm 1 linha só</b> (lançamento faltante). Priorizar auditoria dos prontuários incompletos com ≥2 linhas mas sem um dos papéis.'],
+['bad','VAL.2 — 1.917 duplicidades','<b>4.023 linhas</b> repetem o mesmo procedimento no mesmo prontuário/data (concentradas em oncologia/plástica). Forte indício de <b>digitação dupla → risco de glosa</b>. Deduplicar por (prontuário, data, procedimento, médico, atuação).'],
+['ok','AUTOMATIZAR','Recomendo transformar isto num <b>gate por extração</b>: extrai o nº, roda as 2 validações, e exporta 3 abas em Excel — "sem número", "sem equipe completa" e "procedimento duplicado".'],
 ];
 document.getElementById('conc').innerHTML=conc.map(([c,t,x])=>`<li class="${c}"><span class="tag">${t}</span>${x}</li>`).join('');
 
 /* charts */
-function donut(id,L,V){const c=document.getElementById(id);const sz=200;c.width=c.parentElement.clientWidth-36;c.height=sz;
-  const ctx=c.getContext('2d');const cx=100,cy=sz/2,R=80,r=46,tot=V.reduce((a,b)=>a+b,0);let a=-Math.PI/2;
-  V.forEach((v,i)=>{const s=v/tot*6.2832;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a,a+s);ctx.closePath();
-    ctx.fillStyle=[PAL[5],PAL[4],PAL[3]][i];ctx.fill();a+=s});ctx.beginPath();ctx.arc(cx,cy,r,0,6.29);ctx.fillStyle='#1e2130';ctx.fill();
-  ctx.font='12px Inter';ctx.textAlign='left';L.forEach((l,i)=>{const y=cy-24+i*24;
-    ctx.fillStyle=[PAL[5],PAL[4],PAL[3]][i];ctx.beginPath();ctx.roundRect(215,y-9,11,11,2);ctx.fill();
-    ctx.fillStyle='#94a3b8';ctx.fillText(`${l}: ${V[i].toLocaleString('pt-BR')}`,232,y)})}
-function cmpbar(id){const c=document.getElementById(id);c.width=c.parentElement.clientWidth-36;c.height=200;
-  const ctx=c.getContext('2d');const W=c.width,H=c.height,p={t:16,r:16,b:36,l:44},iW=W-p.l-p.r,iH=H-p.t-p.b;
-  const data=[['Descricao + Data',11.8,PAL[5]],['Paciente + Data',24.6,PAL[3]]];const mx=100;
-  [0,25,50,75,100].forEach(f=>{const y=p.t+iH*(1-f/100);ctx.strokeStyle='#2d3452';ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(p.l+iW,y);ctx.stroke();
-    ctx.fillStyle='#64748b';ctx.font='10px Inter';ctx.textAlign='right';ctx.fillText(f+'%',p.l-6,y+3)});
-  const gap=iW/data.length;data.forEach(([l,v,col],i)=>{const bw=90,x=p.l+i*gap+gap/2-bw/2,bh=iH*(v/mx);
-    const g=ctx.createLinearGradient(0,p.t+iH-bh,0,p.t+iH);g.addColorStop(0,col+'dd');g.addColorStop(1,col+'44');ctx.fillStyle=g;
-    ctx.beginPath();ctx.roundRect(x,p.t+iH-bh,bw,Math.max(bh,2),5);ctx.fill();
-    ctx.fillStyle='#e2e8f0';ctx.font='700 14px Inter';ctx.textAlign='center';ctx.fillText(v+'%',x+bw/2,p.t+iH-bh-8);
-    ctx.fillStyle='#94a3b8';ctx.font='11px Inter';ctx.fillText(l,x+bw/2,H-p.b+16)})}
-function draw(){donut('c-v1',['sem auxiliar','sem cirurgião'],[2575,1729]);donut('c-v1',['sem auxiliar','sem cirurgião'],[2575,1729]);cmpbar('c-cmp')}
+function donut(id,items,legendLeft){const c=document.getElementById(id);const sz=200;c.width=c.parentElement.clientWidth-36;c.height=sz;
+  const ctx=c.getContext('2d');const cx=100,cy=sz/2,R=80,r=46;const V=items.map(i=>i[1]),tot=V.reduce((a,b)=>a+b,0);let a=-Math.PI/2;
+  items.forEach(([l,v,col],i)=>{const s=v/tot*6.2832;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a,a+s);ctx.closePath();ctx.fillStyle=col;ctx.fill();a+=s});
+  ctx.beginPath();ctx.arc(cx,cy,r,0,6.29);ctx.fillStyle='#1e2130';ctx.fill();
+  ctx.font='12px Inter';ctx.textAlign='left';items.forEach(([l,v,col],i)=>{const y=cy-((items.length-1)*11)+i*22;
+    ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(215,y-9,11,11,2);ctx.fill();
+    ctx.fillStyle='#94a3b8';ctx.fillText(`${l}: ${v.toLocaleString('pt-BR')}`,232,y)})}
+function draw(){
+  donut('c-v1',[['sem auxiliar',1128,PAL[5]],['sem cirurgião',833,PAL[4]]]);
+  donut('c-cov',[['com nº',8903,PAL[3]],['sem nº',6890,PAL[5]]]);
+}
 draw();window.addEventListener('resize',draw);
 </script>
 </body>
